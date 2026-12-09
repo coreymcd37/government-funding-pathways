@@ -20,4 +20,4 @@ Disallow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://funding.coreymcdaniel.com/sitemap.xml
+Sitemap: https://startup-funding.coreymcdaniel.com/sitemap.xml

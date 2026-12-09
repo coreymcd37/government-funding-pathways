@@ -11,7 +11,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-export const ORIGIN = "https://funding.coreymcdaniel.com";
+export const ORIGIN = "https://startup-funding.coreymcdaniel.com";
 const AS_OF = "October 2026";
 const PERSON = { "@type": "Person", "@id": "https://coreymcdaniel.com/#person", name: "Corey McDaniel", url: "https://coreymcdaniel.com/",
   sameAs: ["https://github.com/coreymcd37", "https://www.linkedin.com/in/mcdanielcorey"] };
@@ -48,9 +48,9 @@ function statePage(s, all) {
   const graph = [
     { "@context": "https://schema.org", "@type": "WebPage", "@id": url, url, name: title, description: desc, inLanguage: "en",
       about: [`Starting a nonprofit in ${s.name}`, `Small business funding in ${s.name}`], spatialCoverage: { "@type": "State", name: s.name },
-      isPartOf: { "@type": "WebSite", "@id": `${ORIGIN}/#site`, name: "Government Funding Pathways", url: `${ORIGIN}/` }, author: PERSON },
+      isPartOf: { "@type": "WebSite", "@id": `${ORIGIN}/#site`, name: "Startup Funding", url: `${ORIGIN}/` }, author: PERSON },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Government Funding Pathways", item: `${ORIGIN}/` },
+      { "@type": "ListItem", position: 1, name: "Startup Funding", item: `${ORIGIN}/` },
       { "@type": "ListItem", position: 2, name: s.name, item: url }] },
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
   ];
@@ -68,7 +68,7 @@ function statePage(s, all) {
 <meta name="description" content="${esc(desc)}">
 <meta name="author" content="Corey McDaniel">
 <link rel="canonical" href="${url}">
-<meta property="og:type" content="article"><meta property="og:site_name" content="Government Funding Pathways"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${ORIGIN}/img/og-funding.png"><meta property="og:image:alt" content="Government Funding Pathways: nonprofit and small business funding steps for ${esc(s.name)}">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Startup Funding"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${ORIGIN}/img/og-funding.png"><meta property="og:image:alt" content="Startup Funding: nonprofit and small business funding steps for ${esc(s.name)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${ORIGIN}/img/og-funding.png">
 <link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/guide.css">
@@ -76,7 +76,7 @@ ${graph.map(ld).join("\n")}
 </head>
 <body>
 <div class="container">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Government Funding Pathways</a> › ${esc(s.name)}</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Startup Funding</a> › ${esc(s.name)}</nav>
   <main>
     <h1>Start a nonprofit or fund a small business in ${esc(s.name)}</h1>
     <p class="lead">The ${esc(s.name)} filing office, fees and official links, plus the federal steps every nonprofit and small business follows. Information as of ${AS_OF}.</p>
@@ -125,7 +125,7 @@ ${graph.map(ld).join("\n")}
   </main>
   <footer>
     <p>Information as of ${AS_OF}. Verify on official .gov sites. Educational planning only — not legal, financial, or tax advice.</p>
-    <p>Made by <a href="https://coreymcdaniel.com/">Corey McDaniel</a> · <a href="/">Government Funding Pathways</a></p>
+    <p>Made by <a href="https://coreymcdaniel.com/">Corey McDaniel</a> · <a href="/">Startup Funding</a></p>
   </footer>
 </div>
 </body>
@@ -139,7 +139,7 @@ function sitemap(all) {
 }
 
 function llms(all) {
-  return `# Government Funding Pathways
+  return `# Startup Funding
 
 > A free, independent educational planner by Corey McDaniel (Tempe, Arizona) for two paths: forming a nonprofit and seeking grants, or financing a for-profit small business. It covers ${all.length} U.S. states: ${all.map((s) => s.name).join(", ")}. It is not affiliated with any government agency and is not legal, financial or tax advice.
 
@@ -147,7 +147,7 @@ The planner has a nonprofit pathway (11 steps: mission, board, registered agent,
 
 ## Planner
 
-- [Government Funding Pathways](${ORIGIN}/): choose a state and a pathway; add ?state=xx (for example ?state=ky) to open a state
+- [Startup Funding](${ORIGIN}/): choose a state and a pathway; add ?state=xx (for example ?state=ky) to open a state
 
 ## State guides
 

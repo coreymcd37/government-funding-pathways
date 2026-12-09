@@ -31,7 +31,7 @@ const pages = ["/", ...states.map((s) => `/${s.slug}/`)];
 const read = (rel) => readFileSync(join(ROOT, rel), "utf8");
 
 console.log("static");
-await test("every page: one title ≤ 60, description ≤ 155, canonical on funding.coreymcdaniel.com, valid JSON-LD", () => {
+await test("every page: one title ≤ 60, description ≤ 155, canonical on startup-funding.coreymcdaniel.com, valid JSON-LD", () => {
   for (const u of pages) {
     const h = read(u === "/" ? "index.html" : `${u.slice(1)}index.html`);
     const t = h.match(/<title>([^<]*)<\/title>/g); assert(t && t.length === 1, `${u} title count`);
